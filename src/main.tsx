@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState, StrictMode } 
 import { createRoot } from 'react-dom/client';
 import { zipSync, strToU8 } from 'fflate';
 import {
-  Archive, ArrowDown, ArrowUp, Columns3, Copy, Download, FileSpreadsheet, Filter, FilterX, LoaderCircle, Moon, Search, Sun, Trash2,
+  Archive, ArrowDown, ArrowUp, Columns3, Copy, Download, FileSpreadsheet, Filter, FilterX, LoaderCircle, Search, Trash2,
   TriangleAlert, Upload, X,
 } from 'lucide-react';
 import clsx from 'clsx';
@@ -15,13 +15,14 @@ import {
   ALL_COL_TYPES, COL_TYPE_CLASSES, COL_TYPE_HELP, COL_TYPE_LABELS, COL_TYPE_PLACEHOLDERS, compileFilter, detectColType, parseCellValue, type ColType,
 } from './filter-engine';
 import './index.css';
+import { ThemeButton } from './ThemeButton';
+import { useTheme } from './useTheme';
 
 // ---- storage (settings only; files are kept only when "Remember files" is on) -------------------
 
 const PREFIX = 'fidelity-reports';
 const FILES_KEY = `${PREFIX}-files`;
 const REMEMBER_KEY = `${PREFIX}-remember-files`;
-const THEME_KEY = `${PREFIX}-theme`;
 const FILTER_DEBOUNCE_MS = 250;
 
 function load<T>(key: string, fallback: T, valid: (v: unknown) => boolean = () => true): T {
@@ -370,7 +371,7 @@ function SubTabs({ items, active, onSelect, onClose }: { items: { id: string; la
 }
 
 function App() {
-  const [dark, setDark] = useState<boolean>(() => load(THEME_KEY, window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false, v => typeof v === 'boolean'));
+  const theme = useTheme();
   const [remember, setRemember] = useState<boolean>(() => load(REMEMBER_KEY, false, v => typeof v === 'boolean'));
   const [files, setFiles] = useState<ImportedFile[]>(() => (remember
     ? load<{ name: string; text: string }[]>(FILES_KEY, [], v => Array.isArray(v) && v.every(f => f && typeof f.name === 'string' && typeof f.text === 'string')).map(f => toImported(f.name, f.text))
@@ -382,8 +383,6 @@ function App() {
   const [dragging, setDragging] = useState(false);
   const [message, setMessage] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => { document.documentElement.classList.toggle('dark', dark); save(THEME_KEY, dark); }, [dark]);
 
   useEffect(() => {
     save(REMEMBER_KEY, remember);
@@ -525,7 +524,7 @@ function App() {
               </button>
             ))}
           </nav>
-          <button type="button" className="btn" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun size={14} /> : <Moon size={14} />}</button>
+          <ThemeButton theme={theme} />
         </div>
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <input ref={inputRef} type="file" accept=".csv,text/csv" multiple hidden onChange={e => { if (e.target.files) importFiles(e.target.files); e.target.value = ''; }} />
