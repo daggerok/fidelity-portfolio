@@ -1,3 +1,4 @@
+/// <reference lib="esnext" />
 // Copied verbatim from the workspace block .claude/tools/etfs/ui-std/filter-engine.tsx (ETF apps, Stocks, gex);
 // only the export line at the end is added. Change the block there first, then copy it here again.
 // =========================================================================
