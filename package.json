@@ -4,15 +4,11 @@
   "description": "Fidelity reports: watchlists, investments, dividends and DRIPs from Portfolio_Positions CSV exports",
   "source": "src/index.html",
   "scripts": {
-    "clean": "rimraf -rf dist",
+    "clean": "rm -rf dist",
     "prebuild": "npm run clean",
     "build-github-pages": "npm run build -- --public-url=/fidelity-portfolio/",
     "serve": "parcel --no-cache --no-source-maps",
     "build": "parcel build --no-cache --no-source-maps",
-    "start": "pm2 start 'npm run serve' --name app",
-    "restart": "pm2 restart app",
-    "stop": "pm2 kill",
-    "logs": "pm2 logs",
     "test": "bun test src",
     "dev": "bun test src --watch",
     "compare": "bun scripts/compare-scio.ts"
@@ -46,8 +42,6 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "parcel": "2.16.4",
-    "pm2": "6.0.14",
-    "rimraf": "6.1.3",
     "sass": "1.99.0",
     "tailwindcss": "4.3.0"
   },
