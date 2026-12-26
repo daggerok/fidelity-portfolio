@@ -35,7 +35,3 @@ bun scripts/compare-scio.ts ../scio-examples  # compare with the Scala outputs i
 `compare-scio.ts` runs the reports on `scio-examples/src/main/resources/input` and compares them with `target/{watchlist,investments,dividends,DRIPs}`. DRIPs show only dates after the day the Scala job ran, taken from the time of `target/DRIPs/1.csv` (or pass it: `... ../scio-examples 2026-10-03`).
 
 The money math uses `decimal.js` with 34 digits and HALF_EVEN, like Scala's `BigDecimal`, so every cent matches.
-
-## License
-
-MIT
